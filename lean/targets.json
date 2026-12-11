@@ -24,6 +24,30 @@
           "value": "本题问的是，在底数至少为二的整数进制中，是否有带输出的有限自动机能够生成 Thue–Morse 词在所有正长度上的约化阿贝尔复杂度序列。"
         }
       },
+      "review": {
+        "boundary_cases": "The first length and the smallest base are included. A one-digit input has an empty tail and a positive first digit. Equation Ten requires outputs only on positive lengths.",
+        "correspondence": {
+          "conclusion": "For each integer base of at least two, no such automaton outputs the reduced abelian complexity for every positive length.",
+          "correspondence": "Positive source starts become natural offsets. Equality under binary rearrangement becomes equality of both letter counts. The automaton reads the same digit sequence whose value the arithmetic fold computes.",
+          "definitions": "Use the maximal-run reduction and rearrangement equivalence on page two, and the one-based binary digit-parity word preceding Equation Five on page three.",
+          "hypotheses": "Use all positive factor lengths indexed by Equation Ten. Automaticity is measured by a deterministic finite automaton with output reading canonical positional representations.",
+          "reviewer": "site-review-n11LCZju7MyW6mrLf_c54LQMb46RbVDIK4o5YTO7YVw",
+          "scope": "The final sentence poses a separate question. The surrounding questions request the odd recurrence, the absolute and signed adjacent-even difference, and a recurrence at multiples of four.",
+          "source_statement": "The last sentence of Section Three on page fifteen asks to prove nonautomaticity of the sequence listed in Equation Ten."
+        },
+        "dependencies": "The target uses Mathlib for finite types, binary recursion, list operations and set cardinality. The written answer uses alternation extrema and the fixed complexity interval formula.",
+        "domains": "The word starts at the first position in the paper and at zero in Lean. Factor lengths are positive, bases are at least two, and states and digits belong to their respective finite sets.",
+        "evidence": {
+          "audit_sha256": "17560c25c79acb2881f6f1b32d3a6455b55c64a33f670952fd37d9291006fc97",
+          "owner_pull_request": 1,
+          "proposal_sha256": "574b0dfbf23130e7fd23f66c9c1595abafc41e56b083bcdad913d806e38cd978"
+        },
+        "nonvacuity": "Every positive length has a canonical representation in each permitted base and factors at every natural start. The possible count pairs at each fixed length occupy a finite rectangle.",
+        "preparer": "site-publication-f148232d11658ca12829acddeb7d75ae02e3a226",
+        "reviewer": "site-review-n11LCZju7MyW6mrLf_c54LQMb46RbVDIK4o5YTO7YVw",
+        "source_sha256": "8204eafaae31d40fe2151a16b19d96c9c0a9fe82c66ac3b43b8c67608df021c4",
+        "target_digest": "b077cb31cfaac45986c9679b112f11d88f0abf6b105589de70b9e3b835402741"
+      },
       "source": {
         "authors": [
           "John M. Campbell",
@@ -36,7 +60,7 @@
         "revision": "f148232d11658ca12829acddeb7d75ae02e3a226",
         "sha256": "8204eafaae31d40fe2151a16b19d96c9c0a9fe82c66ac3b43b8c67608df021c4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b077cb31cfaac45986c9679b112f11d88f0abf6b105589de70b9e3b835402741"
     }
   }
