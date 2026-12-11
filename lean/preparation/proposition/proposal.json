@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathbf{t}=t_1t_2\\cdots$ be the Thue–Morse word over $\\{0,1\\}$, where $t_i$ is the number of ones in the binary expansion of $i-1$, taken modulo two. For every positive integer $n$, take all length-$n$ factors $t_it_{i+1}\\cdots t_{i+n-1}$ with $i\\ge 1$.",
+      "id": "thue-morse-and-all-factors",
+      "lean_fragment": "  let letter : Nat → Bool :=\n    Nat.binaryRec false fun bit _ parity => bit != parity\n  let reducedParikh : Nat → Nat → Nat × Nat := fun length start =>\n    let factor := (List.range length).map (fun offset => letter (start + offset))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Reduce each factor by replacing each maximal run of identical letters with a single copy of that letter.",
+      "id": "maximal-run-reduction",
+      "lean_fragment": "    let reduced := factor.destutter (fun a b => a ≠ b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two length-$n$ factors are equivalent if their reductions have the same number of zeros and the same number of ones. Let $R(n)=\\rho_{\\mathbf{t}}^{\\mathrm{ab},\\mathrm{red}}(n)$ be the number of equivalence classes.",
+      "id": "reduced-abelian-class-count",
+      "lean_fragment": "    (reduced.count false, reduced.count true)\n  let complexity : Nat → Nat := fun length =>\n    (Set.range (reducedParikh length)).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence is indexed by the positive integers. A sequence $(a(n))_{n\\ge 1}$ is $k$-automatic if a deterministic finite automaton with an initial state and a natural-number output for each state reads the canonical base-$k$ digits of $n$ from most significant to least significant and outputs $a(n)$ for every $n\\ge 1$. The canonical expansion has no leading zero.",
+      "id": "positive-canonical-automaton-input",
+      "lean_fragment": "    ¬ ∃ (stateCount : Nat) (initial : Fin stateCount)\n        (step : Fin stateCount → Fin base → Fin stateCount)\n        (output : Fin stateCount → Nat),\n      ∀ length : Nat, 0 < length →\n        ∀ (first : Fin base) (rest : List (Fin base)),\n          0 < first.val →\n          rest.foldl (fun value digit => value * base + digit.val) first.val = length →\n          output (rest.foldl step (step initial first)) = complexity length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer base $k\\ge 2$, the sequence $(R(n))_{n\\ge 1}$ in Equation Ten of the source is not $k$-automatic.",
+      "id": "nonautomatic-in-every-base",
+      "lean_fragment": "  ∀ base : Nat, 2 ≤ base →\n    ¬ ∃ (stateCount : Nat) (initial : Fin stateCount)\n        (step : Fin stateCount → Fin base → Fin stateCount)\n        (output : Fin stateCount → Nat),\n      ∀ length : Nat, 0 < length →\n        ∀ (first : Fin base) (rest : List (Fin base)),\n          0 < first.val →\n          rest.foldl (fun value digit => value * base + digit.val) first.val = length →\n          output (rest.foldl step (step initial first)) = complexity length",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f148232d11658ca12829acddeb7d75ae02e3a226",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies the binary word and run reduction, counts classes over all factor starts, and rules out every finite output automaton on the positive lengths. The fixed Trureturing note answers the question in writing by showing that the counts are unbounded.",
+      "credit": "John M. Campbell, James Currie, and Narad Rampersad posed the question in the final sentence of their preprint. The Trureturing contributors give a subsequent written derivation in their literature note using the original paper and formalized recurrence results.",
+      "motivation": "The reduced abelian complexity counts how many distinct letter-count profiles occur after run reduction of factors. The question asks whether a finite automaton can generate the entire sequence of these counts for the Thue–Morse word in any integer base of at least two.",
+      "statement": "Let $\\mathbf{t}=t_1t_2\\cdots$ be the Thue–Morse word over $\\{0,1\\}$, where $t_i$ is the number of ones in the binary expansion of $i-1$, taken modulo two. For every positive integer $n$, take all length-$n$ factors $t_it_{i+1}\\cdots t_{i+n-1}$ with $i\\ge 1$. Reduce each factor by replacing each maximal run of identical letters with a single copy of that letter. Two length-$n$ factors are equivalent if their reductions have the same number of zeros and the same number of ones. Let $R(n)=\\rho_{\\mathbf{t}}^{\\mathrm{ab},\\mathrm{red}}(n)$ be the number of equivalence classes.\n\nProve that for every integer base $k\\ge 2$, the sequence $(R(n))_{n\\ge 1}$ in Equation Ten of the source is not $k$-automatic.",
+      "title": "Nonautomaticity of the reduced abelian complexity of the Thue–Morse word"
+    },
+    "zh": {
+      "contribution": "形式陈述给出二元词、连续段约化和遍历所有因子起点的计数规则，并要求对每种允许的底数都排除带输出的有限自动机。固定的 Trureturing 文献附注通过证明计数无界给出了文字解答。",
+      "credit": "John M. Campbell、James Currie 和 Narad Rampersad 在预印本结论末句提出问题。Trureturing 贡献者在文献附注中使用原论文及已形式化的递推结果，给出后续文字解答。",
+      "motivation": "约化阿贝尔复杂度统计因子约化后可得到多少种不同的字母计数。本题考察能否在某个至少为二的整数进制中，用带输出的有限自动机生成 Thue–Morse 词的整个正长度计数序列。",
+      "statement": "设 $\\mathbf{t}=t_1t_2\\cdots$ 是字母表 $\\{0,1\\}$ 上的 Thue–Morse 词，其中 $t_i$ 为 $i-1$ 的二进制展开中一的个数对二取模的结果。对每个正整数 $n$，取所有长度为 $n$ 的因子 $t_it_{i+1}\\cdots t_{i+n-1}$，其中 $i\\ge 1$。把每个因子中的每一段极大的相同字母连续段替换成该字母的一份，得到约化词。若两个长度为 $n$ 的因子的约化词中零的个数相同且一的个数也相同，则称这两个因子等价。记等价类总数为 $R(n)=\\rho_{\\mathbf{t}}^{\\mathrm{ab},\\mathrm{red}}(n)$。\n\n证明对每个整数底数 $k\\ge 2$，原文式十的序列 $(R(n))_{n\\ge 1}$ 都不是 $k$-自动序列。",
+      "title": "Thue–Morse 词的约化阿贝尔复杂度序列的非自动性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-080558-CBC6-ThueMorseReducedAbelianComplexityIsNotAutomatic",
+  "review_scope": {
+    "boundary_cases": "The first length and the smallest base are included. A one-digit input has an empty tail and a positive first digit. Equation Ten requires outputs only on positive lengths.",
+    "correspondence": {
+      "conclusion": "For each integer base of at least two, no such automaton outputs the reduced abelian complexity for every positive length.",
+      "correspondence": "Positive source starts become natural offsets. Equality under binary rearrangement becomes equality of both letter counts. The automaton reads the same digit sequence whose value the arithmetic fold computes.",
+      "definitions": "Use the maximal-run reduction and rearrangement equivalence on page two, and the one-based binary digit-parity word preceding Equation Five on page three.",
+      "hypotheses": "Use all positive factor lengths indexed by Equation Ten. Automaticity is measured by a deterministic finite automaton with output reading canonical positional representations.",
+      "reviewer": "site-review-n11LCZju7MyW6mrLf_c54LQMb46RbVDIK4o5YTO7YVw",
+      "scope": "The final sentence poses a separate question. The surrounding questions request the odd recurrence, the absolute and signed adjacent-even difference, and a recurrence at multiples of four.",
+      "source_statement": "The last sentence of Section Three on page fifteen asks to prove nonautomaticity of the sequence listed in Equation Ten."
+    },
+    "dependencies": "The target uses Mathlib for finite types, binary recursion, list operations and set cardinality. The written answer uses alternation extrema and the fixed complexity interval formula.",
+    "domains": "The word starts at the first position in the paper and at zero in Lean. Factor lengths are positive, bases are at least two, and states and digits belong to their respective finite sets.",
+    "nonvacuity": "Every positive length has a canonical representation in each permitted base and factors at every natural start. The possible count pairs at each fixed length occupy a finite rectangle.",
+    "preparer": "site-publication-f148232d11658ca12829acddeb7d75ae02e3a226",
+    "reviewer": "site-review-n11LCZju7MyW6mrLf_c54LQMb46RbVDIK4o5YTO7YVw",
+    "source_sha256": "8204eafaae31d40fe2151a16b19d96c9c0a9fe82c66ac3b43b8c67608df021c4",
+    "target_digest": "b077cb31cfaac45986c9679b112f11d88f0abf6b105589de70b9e3b835402741"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "John M. Campbell",
+      "James Currie",
+      "Narad Rampersad"
+    ],
+    "locator": "Section Three, Conclusion, page fifteen, final sentence, referring to the positive-length sequence in Equation Ten on the same page.",
+    "path": "README.md",
+    "prior_credit": "Campbell, Currie, and Rampersad posed the question in the preprint. The TrureTuring literature note gives a written derivation from the growth of the width of the alternation interval and the finite range of automaton outputs.",
+    "revision": "f148232d11658ca12829acddeb7d75ae02e3a226",
+    "sha256": "8204eafaae31d40fe2151a16b19d96c9c0a9fe82c66ac3b43b8c67608df021c4"
+  },
+  "source_digest": "8204eafaae31d40fe2151a16b19d96c9c0a9fe82c66ac3b43b8c67608df021c4",
+  "sources": {
+    "README.md": {
+      "sha256": "8204eafaae31d40fe2151a16b19d96c9c0a9fe82c66ac3b43b8c67608df021c4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let letter : Nat → Bool :=\n    Nat.binaryRec false fun bit _ parity => bit != parity\n  let reducedParikh : Nat → Nat → Nat × Nat := fun length start =>\n    let factor := (List.range length).map (fun offset => letter (start + offset))\n    let reduced := factor.destutter (fun a b => a ≠ b)\n    (reduced.count false, reduced.count true)\n  let complexity : Nat → Nat := fun length =>\n    (Set.range (reducedParikh length)).ncard\n  ∀ base : Nat, 2 ≤ base →\n    ¬ ∃ (stateCount : Nat) (initial : Fin stateCount)\n        (step : Fin stateCount → Fin base → Fin stateCount)\n        (output : Fin stateCount → Nat),\n      ∀ length : Nat, 0 < length →\n        ∀ (first : Fin base) (rest : List (Fin base)),\n          0 < first.val →\n          rest.foldl (fun value digit => value * base + digit.val) first.val = length →\n          output (rest.foldl step (step initial first)) = complexity length\n",
+    "state": "preparing",
+    "target_digest": "b077cb31cfaac45986c9679b112f11d88f0abf6b105589de70b9e3b835402741"
+  },
+  "target_id": "proposition"
+}

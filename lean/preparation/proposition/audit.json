@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first source start is represented by Lean start zero. A factor of length one contains exactly the letter at its start.",
+      "clause": "thue-morse-and-all-factors",
+      "conclusion": "The offset runs from zero through length minus one, giving the same contiguous factor as the source from its chosen first position to its last.",
+      "definitions": "The letter at index i is the parity of the binary digits of i minus one. In Lean binary recursion updates the parity by exclusive or with the current bit.",
+      "dependencies": "The construction uses natural binary recursion, Boolean inequality and a finite list range. It takes all starts in the infinite word.",
+      "hypotheses": "The word uses two letters represented by the Boolean values false and true. Each factor uses consecutive positions in the same infinite word.",
+      "nonvacuity": "Every positive length has a factor starting at zero in Lean, and every other natural start produces a valid factor as well.",
+      "quantifiers": "For each positive length, every natural starting offset is considered. The source uses every positive one-based starting position.",
+      "scope_and_credit": "The source word definition is the paragraph before Equation Five on page three of the Campbell, Currie, and Rampersad preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-letter factor and an alternating factor are unchanged by reduction. A nonempty constant factor reduces to a single letter.",
+      "clause": "maximal-run-reduction",
+      "conclusion": "The reduced list contains one copy of each successive run letter, preserving their order as required by the definition.",
+      "definitions": "A run is a maximal contiguous block of equal letters. The inequality relation used by destutter retains one representative from each such run.",
+      "dependencies": "Reduction uses Boolean inequality and the literal factor list. It applies uniformly regardless of the lengths of the runs.",
+      "hypotheses": "The factor is extracted before reduction, so maximality of each run is relative to that factor.",
+      "nonvacuity": "The Thue–Morse word contains two consecutive ones, which give a factor whose reduction consists of just one letter.",
+      "quantifiers": "Reduction is performed separately on every factor at every start for each fixed positive length.",
+      "scope_and_credit": "Page two of the preprint defines the reduction above Equation Four. The fixed upstream odd-recurrence module uses the same literal run compression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each count is between zero and the original factor length, so the range is finite even though starts are unbounded.",
+      "clause": "reduced-abelian-class-count",
+      "conclusion": "The set range contains one distinct pair per equivalence class. Its natural cardinality is the reduced abelian complexity of the given length.",
+      "definitions": "The Parikh pair counts zeros followed by ones. Equality of both counts is equivalent to equality of reduced lengths and a rearrangement of one binary reduction into the other.",
+      "dependencies": "The set cardinality is taken over the reduced counts for all starts. The fixed upstream module also defines classes by equality of reduced Parikh pairs.",
+      "hypotheses": "All compared factors have the same original length, and their reductions use the same binary alphabet.",
+      "nonvacuity": "The range contains the pair at start zero for every length. At length one both letters occur, giving the first entry, two, of Equation Ten.",
+      "quantifiers": "At each fixed positive length all natural starts are considered, and factors are grouped by equality of their two reduced letter counts.",
+      "scope_and_credit": "Equation Four defines the reduced abelian complexity. Equation Ten specializes it to the positive lengths of the Thue–Morse word.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty tail is allowed for a one-digit input. The positive first digit excludes leading zeros. Length zero is outside the output obligation.",
+      "clause": "positive-canonical-automaton-input",
+      "conclusion": "The step on the first digit and the transition fold on the tail compute the machine state after the entire digit word. Its output must equal the specified complexity.",
+      "definitions": "The initial state inhabits a finite state set. The transition is a total function of a state and a digit, and the output is a natural-valued function of the final state.",
+      "dependencies": "Numbering an arbitrary finite state set by a finite type preserves transitions and outputs. Arithmetic evaluation and state transitions use the same digit order.",
+      "hypotheses": "The base is at least two. A digit lies below the base, the first digit is positive, and the numerical fold computes the input length from high digit to low digit.",
+      "nonvacuity": "Each positive length has a canonical positional expansion in each permitted base. In particular the representation of one has one digit and an empty tail.",
+      "quantifiers": "A candidate machine must agree at every positive length and at every canonical digit word representing that length.",
+      "scope_and_credit": "The final question uses the standard finite output automaton meaning of automaticity. The publication assumptions specify the positive-input digit convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The base two is included, and the sequence begins at length one. Agreement would have to hold across the whole positive domain.",
+      "clause": "nonautomatic-in-every-base",
+      "conclusion": "For every permitted base, no finite machine agrees at all positive lengths. Establishing nonautomaticity proves the registered proposition.",
+      "definitions": "The property is nonexistence of a deterministic finite output automaton for the complete sequence of reduced abelian complexities at positive lengths.",
+      "dependencies": "The cited literature note derives unboundedness on the same positive lengths. A finite output automaton has finitely many state outputs, so this written result addresses every base.",
+      "hypotheses": "The base must be at least two and the input length must be positive with its canonical representation. The word and equivalence relation are fixed by the source.",
+      "nonvacuity": "The canonical digit inputs cover all positive lengths, so the universal agreement condition tests infinitely many numerical inputs in each permitted base.",
+      "quantifiers": "The outer quantifier ranges over all integer bases at least two, and negated existence covers every finite state count and all compatible choices of initial state, transition and output functions.",
+      "scope_and_credit": "Campbell, Currie, and Rampersad pose the original question in the last sentence of Section Three. The Trureturing note receives separate credit for the written answer.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "574b0dfbf23130e7fd23f66c9c1595abafc41e56b083bcdad913d806e38cd978",
+  "repository": "lean4human/L4H-20261211-080558-CBC6-ThueMorseReducedAbelianComplexityIsNotAutomatic",
+  "reviewer_operation": "site-review-n11LCZju7MyW6mrLf_c54LQMb46RbVDIK4o5YTO7YVw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers the independent question in the final sentence on page fifteen of the fixed preprint. It follows the reference to Equation Ten, checks the definitions on pages two and three, and compares the requirement for every positive length in each allowed base with the frozen automaton statement. The surrounding questions about recurrences and adjacent even lengths have distinct requested conclusions. The saved prior-solution citation gives a written answer to the final question.",
+  "source_digest": "8204eafaae31d40fe2151a16b19d96c9c0a9fe82c66ac3b43b8c67608df021c4",
+  "target_id": "proposition"
+}
